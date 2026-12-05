@@ -32,13 +32,12 @@ Con questi dati puoi scoprire:
 
 ## Come accedere ai dati
 
-### 1. Via MCP (toolkit)
+### 1. Via MCP del Lab (`dataciviclab`)
 
-I dataset sono interrogabili con gli strumenti del Lab:
-
-```
-toolkit_dataset overview opencoesione_progetti_esteso
-toolkit_query run "SELECT * FROM opencoesione_soggetti LIMIT 10"
+```python
+explore("opencoesione_progetti_esteso")
+gcs_query("opencoesione_progetti_esteso", "SELECT count(*) FROM _data")
+gcs_query("opencoesione_soggetti", "SELECT * FROM _data LIMIT 10")
 ```
 
 ### 2. Dashboard Streamlit
