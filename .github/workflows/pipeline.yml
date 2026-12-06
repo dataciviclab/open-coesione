@@ -4,16 +4,16 @@ on:
   pull_request:
     types: [closed]
     paths:
+      # solo dataset: scripts/verify_output.py è la verifica (verify-command),
+      # .github è codice del workflow: non sono path dati.
       - "datasets/**"
-      - "scripts/**"
-      - ".github/workflows/pipeline.yml"
   schedule:
     # Mensile: 1 del mese alle 6:00 UTC — run completo
     - cron: "0 6 1 * *"
   workflow_dispatch:
     inputs:
-      years:
-        description: "Anni (es. 2025 o all)"
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
         required: false
         default: ""
 
@@ -31,6 +31,7 @@ jobs:
       detect-paths: "datasets"
       run-command: "make run-all"
       run-batch-command: "make run-batch"
+      datasets: ${{ inputs.datasets }}
       verify-command: "make verify"
       # per-dataset: su PR selettivo sync solo gli slug presenti in out/
       sync-pattern: "per-dataset"
