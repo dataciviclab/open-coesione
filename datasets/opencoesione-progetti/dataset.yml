@@ -6,6 +6,7 @@ dataset:
   source_id: "opencoesione"
   tags: [finanza-pubblica, opencoesione, progetti, storico, hub]
   category: finanza-pubblica
+  description: "Base dati progetti coesione dei 4 cicli (2000-2027): anagrafica, tema, macroarea, finanziamenti, costi, impegni e pagamenti. Hub di join del repo."
   years: [2026]
   time_coverage:
     start_year: 2000
@@ -28,18 +29,69 @@ clean:
   required_columns:
     - COD_LOCALE_PROGETTO
     - CUP
+    - OC_LINK
     - OC_TITOLO_PROGETTO
+    - OC_SINTESI_PROGETTO
     - OC_COD_CICLO
     - OC_DESCR_CICLO
+    - OC_COD_TEMA_SINTETICO
     - OC_TEMA_SINTETICO
+    - COD_GRANDE_PROGETTO
+    - DESCRIZIONE_GRANDE_PROGETTO
+    - CUP_COD_NATURA
+    - CUP_DESCR_NATURA
+    - CUP_COD_SETTORE
+    - CUP_DESCR_SETTORE
+    - CUP_COD_CATEGORIA
+    - CUP_DESCR_CATEGORIA
+    - OC_COD_TIPO_AIUTO
+    - OC_DESCR_TIPO_AIUTO
     - OC_MACROAREA_PROGETTO
+    - OC_MACROAREA_PROGRAMMA
+    - OC_COD_SLL
+    - OC_DENOMINAZIONE_SLL
+    - COD_ATECO
+    - DESCRIZIONE_ATECO
     - OC_STATO_PROGETTO
+    - OC_STATO_PROCEDURALE
+    - OC_STATO_FINANZIARIO
+    - OC_COD_FASE_CORRENTE
+    - OC_DESCR_FASE_CORRENTE
+    - OC_DATA_INIZIO_PROGETTO
+    - OC_DATA_FINE_PROGETTO_PREVISTA
+    - OC_DATA_FINE_PROGETTO_EFFETTIVA
     - FINANZ_UE
+    - FINANZ_UE_FESR
+    - FINANZ_UE_FSE
+    - FINANZ_UE_ALTRO
+    - FINANZ_STATO_FSC
+    - FINANZ_STATO_PAC
+    - FINANZ_REGIONE
+    - FINANZ_PROVINCIA
+    - FINANZ_COMUNE
+    - FINANZ_PRIVATO
+    - FINANZ_TOTALE_PUBBLICO
+    - OC_FINANZ_UE_NETTO
+    - OC_FINANZ_UE_ALTRO_NETTO
+    - OC_FINANZ_TOT_PUB_NETTO
     - OC_COSTO_COESIONE
+    - COSTO_REALIZZATO
+    - ECONOMIE_TOTALI
+    - ECONOMIE_TOTALI_PUBBLICHE
+    - IMPEGNI
+    - OC_IMPEGNI_GIURID_VINCOLANTI
+    - OC_IMPEGNI_COESIONE
     - TOT_PAGAMENTI
+    - OC_TOT_PAGAMENTI_BENEFICIARI
+    - OC_PAGAMENTI_COESIONE
+    - OC_FLAG_AGGREGATO
+    - OC_PROGETTO_AGGREGATO
+    - DATA_AGGIORNAMENTO
   validate:
-    not_null: [COD_LOCALE_PROGETTO]
     min_rows: 2000000
+    not_null:
+      - COD_LOCALE_PROGETTO
+    primary_key: [COD_LOCALE_PROGETTO]
 
 mart:
   tables:
@@ -56,26 +108,40 @@ mart:
   validate:
     table_rules:
       mart_tema_ciclo:
-        required_columns:
+        required_columns: [ciclo, tema, macroarea, n_progetti, n_grandi_progetti, finanz_ue_tot, finanz_fesr_tot, finanz_fse_tot, finanz_ue_altro_tot, finanz_fsc_tot, finanz_pac_tot, finanz_regione_tot, finanz_provincia_tot, finanz_comune_tot, finanz_privato_tot, finanz_tot_pub, finanz_ue_netto_tot, finanz_tot_pub_netto, costo_coesione, costo_realizzato, economie_tot, economie_pubbliche_tot, impegni_tot, impegni_coesione_tot, pagamenti_tot, pagamenti_coesione_tot, pagamenti_beneficiari_tot, ratio_pagamenti_costo, ratio_impegni_costo, ratio_netto_lordo]
+        primary_key: [ciclo, tema, macroarea]
+        not_null:
           - ciclo
           - tema
           - macroarea
-          - n_progetti
-          - finanz_ue_tot
-          - costo_coesione
-          - pagamenti_tot
         min_rows: 20
       mart_stato_ciclo:
-        required_columns: [ciclo, stato, n_progetti, finanz_ue_tot]
+        required_columns: [ciclo, stato, n_progetti, n_grandi_progetti, finanz_ue_tot, finanz_tot_pub, costo_coesione, costo_realizzato, impegni_tot, pagamenti_tot, ratio_pagamenti_costo]
+        primary_key: [ciclo, stato]
+        not_null:
+          - ciclo
+          - stato
         min_rows: 5
       mart_sll:
-        required_columns: [cod_sll, sll, n_progetti, finanz_ue_tot]
+        required_columns: [cod_sll, sll, flag_sll, macroarea, n_progetti, finanz_ue_tot, finanz_tot_pub, costo_coesione, pagamenti_tot, ratio_pagamenti_costo]
+        primary_key: [cod_sll, sll, flag_sll, macroarea]
+        not_null:
+          - cod_sll
+          - sll
+          - flag_sll
         min_rows: 20
       mart_ciclo:
-        required_columns: [ciclo, n_progetti, finanz_ue_tot, costo_coesione]
+        required_columns: [ciclo, cod_ciclo, n_progetti, n_grandi_progetti, n_temi, n_macroaree, finanz_ue_tot, finanz_fesr_tot, finanz_fse_tot, finanz_fsc_tot, finanz_tot_pub, costo_coesione, costo_realizzato, impegni_tot, pagamenti_tot, ratio_pagamenti_costo, ratio_impegni_costo, data_agg_min, data_agg_max]
+        primary_key: [ciclo]
+        not_null:
+          - ciclo
         min_rows: 3
       mart_macroarea_ciclo:
-        required_columns: [macroarea, ciclo, n_progetti, finanz_ue_tot]
+        required_columns: [macroarea, ciclo, n_progetti, n_temi, finanz_ue_tot, finanz_tot_pub, costo_coesione, pagamenti_tot, impegni_tot, ratio_pagamenti_costo]
+        primary_key: [macroarea, ciclo]
+        not_null:
+          - macroarea
+          - ciclo
         min_rows: 5
 
 validation:

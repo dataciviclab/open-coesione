@@ -6,6 +6,7 @@ dataset:
   source_id: "opencoesione"
   tags: [finanza-pubblica, opencoesione, pagamenti, flussi-cassa]
   category: finanza-pubblica
+  description: "Pagamenti dei progetti coesione: storico dei flussi di cassa per progetto, data, programma e tipo (OpenCoesione, 2007-2027)."
   years: [2026]
   time_coverage:
     start_year: 2007
@@ -29,9 +30,21 @@ clean:
     - COD_LOCALE_PROGETTO
     - OC_DATA_PAGAMENTI
     - TOT_PAGAMENTI
+    - OC_TOT_PAGAMENTI_RENDICONTAB_UE
+    - OC_TOT_PAGAMENTI_FSC
+    - OC_TOT_PAGAMENTI_PAC
+    - CODICE_PROGRAMMA
+    - OC_CODICE_PROGRAMMA
+    - OC_TIPO_PAGAMENTI
   validate:
-    not_null: [COD_LOCALE_PROGETTO]
     min_rows: 5000000
+    not_null:
+      - COD_LOCALE_PROGETTO
+      - OC_DATA_PAGAMENTI
+      - OC_TIPO_PAGAMENTI
+      - TOT_PAGAMENTI
+      - OC_CODICE_PROGRAMMA
+    primary_key: [COD_LOCALE_PROGETTO, OC_DATA_PAGAMENTI, OC_TIPO_PAGAMENTI, TOT_PAGAMENTI, OC_CODICE_PROGRAMMA]
 
 mart:
   tables:
@@ -44,10 +57,24 @@ mart:
   validate:
     table_rules:
       mart_flusso_cassa:
-        required_columns: [anno, totale_pagamenti, n_progetti]
+        required_columns: [anno, n_pagamenti, totale_pagamenti, totale_rendicontabile_ue, totale_fsc, totale_pac, n_progetti]
+        primary_key: [anno]
+        not_null:
+          - anno
         min_rows: 10
+      mart_pagamenti_programma:
+        required_columns: [codice_programma, codice_programma_fonte, n_pagamenti, totale_pagamenti, totale_rendicontabile_ue, primo_pagamento, ultimo_pagamento, n_progetti]
+        primary_key: [codice_programma]
+        not_null:
+          - codice_programma
+        min_rows: 100
       mart_pagamenti_avanzamento:
-        required_columns: [ciclo, stato, anno, totale_pagamenti]
+        required_columns: [ciclo, stato, anno, n_pagamenti, n_progetti, totale_pagamenti, totale_rendicontabile_ue, totale_fsc, totale_pac, n_programmi]
+        primary_key: [ciclo, stato, anno]
+        not_null:
+          - ciclo
+          - stato
+          - anno
         min_rows: 20
 
 validation:

@@ -6,6 +6,7 @@ dataset:
   source_id: "opencoesione"
   tags: [finanza-pubblica, opencoesione, progetti, esteso]
   category: finanza-pubblica
+  description: "Progetti coesione 2021-2027 nel tracciato esteso: programmi, geografia fine, finanziamenti, costi e indicatori."
   years: [2026]
   time_coverage:
     start_year: 2021
@@ -28,17 +29,86 @@ clean:
   required_columns:
     - COD_LOCALE_PROGETTO
     - CUP
+    - OC_LINK
     - OC_TITOLO_PROGETTO
+    - OC_SINTESI_PROGETTO
     - OC_COD_CICLO
+    - OC_DESCR_CICLO
+    - OC_COD_TEMA_SINTETICO
     - OC_TEMA_SINTETICO
-    - DEN_REGIONE
-    - DEN_PROVINCIA
-    - DEN_COMUNE
+    - COD_GRANDE_PROGETTO
+    - DESCRIZIONE_GRANDE_PROGETTO
+    - OC_COD_FONTE
+    - OC_DESCR_FONTE
+    - FONDO_COMUNITARIO
     - OC_CODICE_PROGRAMMA
     - OC_DESCRIZIONE_PROGRAMMA
+    - COD_OB_TEMATICO
+    - DESCR_OB_TEMATICO
+    - COD_PRIORITA_INVEST
+    - DESCR_PRIORITA_INVEST
+    - OC_COD_CATEGORIA_SPESA
+    - OC_DESCR_CATEGORIA_SPESA
+    - OC_ARTICOLAZIONE_PROGRAMMA
+    - OC_COD_ARTICOLAZ_PROGRAMMA
+    - OC_DESCR_ARTICOLAZ_PROGRAMMA
+    - OC_SUBARTICOLAZIONE_PROGRAMMA
+    - OC_COD_SUBARTICOLAZ_PROGRAMMA
+    - OC_DESCR_SUBARTICOLAZ_PROGRAMMA
+    - CUP_COD_NATURA
+    - CUP_DESCR_NATURA
+    - CUP_COD_SETTORE
+    - CUP_DESCR_SETTORE
+    - CUP_COD_CATEGORIA
+    - CUP_DESCR_CATEGORIA
+    - OC_COD_TIPO_AIUTO
+    - OC_DESCR_TIPO_AIUTO
+    - COD_REGIONE
+    - DEN_REGIONE
+    - COD_PROVINCIA
+    - DEN_PROVINCIA
+    - COD_COMUNE
+    - DEN_COMUNE
+    - OC_MACROAREA_PROGETTO
+    - COD_ATECO
+    - DESCRIZIONE_ATECO
+    - OC_STATO_PROGETTO
+    - OC_STATO_PROCEDURALE
+    - OC_STATO_FINANZIARIO
+    - OC_COD_FASE_CORRENTE
+    - OC_DESCR_FASE_CORRENTE
+    - OC_DATA_INIZIO_PROGETTO
+    - OC_DATA_FINE_PROGETTO_PREVISTA
+    - OC_DATA_FINE_PROGETTO_EFFETTIVA
+    - FINANZ_UE
+    - FINANZ_UE_FESR
+    - FINANZ_UE_FSE
+    - FINANZ_STATO_FSC
+    - FINANZ_REGIONE
+    - FINANZ_PROVINCIA
+    - FINANZ_COMUNE
+    - FINANZ_PRIVATO
+    - FINANZ_TOTALE_PUBBLICO
+    - OC_COSTO_COESIONE
+    - COSTO_REALIZZATO
+    - COSTO_RENDICONTABILE_UE
+    - IMPEGNI
+    - OC_IMPEGNI_COESIONE
+    - TOT_PAGAMENTI
+    - OC_TOT_PAGAMENTI_BENEFICIARI
+    - OC_TOT_PAGAMENTI_RENDICONTAB_UE
+    - OC_PAGAMENTI_COESIONE
+    - COD_INDICATORE_1
+    - DESCR_INDICATORE_1
+    - UNITA_MISURA_INDICATORE_1
+    - PROGRAMMATO_INDICATORE_1
+    - REALIZZATO_INDICATORE_1
+    - DATA_AGGIORNAMENTO
   validate:
-    not_null: [COD_LOCALE_PROGETTO]
     min_rows: 100000
+    not_null:
+      - COD_LOCALE_PROGETTO
+    primary_key: [COD_LOCALE_PROGETTO]
 
 mart:
   tables:
@@ -54,11 +124,43 @@ mart:
       sql: "sql/mart_stato_tema.sql"
   validate:
     table_rules:
+      mart_tema_ciclo:
+        required_columns: [ciclo, tema, macroarea, n_progetti, n_grandi_progetti, finanz_ue_tot, finanz_tot_pub, costo_coesione, costo_realizzato, impegni_tot, pagamenti_tot, pagamenti_beneficiari_tot, ratio_pagamenti_costo, ratio_costo_lordo]
+        primary_key: [ciclo, tema, macroarea]
+        not_null:
+          - ciclo
+          - tema
+        min_rows: 5
+      mart_geolocalizzazione:
+        required_columns: [regione, provincia, macroarea, n_progetti, finanz_ue_tot, finanz_tot_pub, costo_coesione, pagamenti_tot, ratio_pagamenti_costo, n_temi_diversi]
+        primary_key: [regione, provincia, macroarea]
+        not_null:
+          - regione
+          - provincia
+        min_rows: 100
+      mart_programmi:
+        required_columns: [codice_programma, descrizione_programma, fondo, fonte, n_progetti, finanz_ue_tot, finanz_tot_pub, costo_coesione, pagamenti_tot, n_regioni, n_temi]
+        primary_key: [codice_programma, descrizione_programma, fondo, fonte]
+        not_null:
+          - codice_programma
+          - descrizione_programma
+          - fonte
+        min_rows: 50
       mart_comune:
-        required_columns: [regione, provincia, comune, n_progetti, finanz_ue_tot]
+        required_columns: [regione, provincia, comune, cod_comune, macroarea, n_progetti, finanz_ue_tot, finanz_tot_pub, costo_coesione, pagamenti_tot, impegni_tot, ratio_pagamenti_costo, n_temi]
+        primary_key: [regione, provincia, comune, cod_comune, macroarea]
+        not_null:
+          - regione
+          - provincia
+          - comune
+          - cod_comune
         min_rows: 100
       mart_stato_tema:
-        required_columns: [tema, stato, n_progetti, finanz_ue_tot]
+        required_columns: [tema, stato, macroarea, n_progetti, finanz_ue_tot, costo_coesione, pagamenti_tot, impegni_tot, ratio_pagamenti_costo]
+        primary_key: [tema, stato, macroarea]
+        not_null:
+          - tema
+          - stato
         min_rows: 5
 
 validation:

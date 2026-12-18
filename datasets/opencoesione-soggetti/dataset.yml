@@ -6,6 +6,7 @@ dataset:
   source_id: "opencoesione"
   tags: [finanza-pubblica, opencoesione, soggetti, beneficiari]
   category: finanza-pubblica
+  description: "Soggetti coinvolti nei progetti coesione: beneficiari, programmatori, attuatori e realizzatori per codice fiscale, ruolo e sede (OpenCoesione, 2007-2027)."
   years: [2026]
   time_coverage:
     start_year: 2007
@@ -24,18 +25,37 @@ clean:
   sql: "sql/clean.sql"
   required_columns:
     - COD_LOCALE_PROGETTO
-    - OC_CODICE_FISCALE_SOGG
+    - SOGG_COD_RUOLO
     - SOGG_DESCR_RUOLO
+    - SOGG_PROGR_RUOLO
+    - OC_CODICE_FISCALE_SOGG
+    - OC_DENOMINAZIONE_SOGG
+    - COD_FORMA_GIURIDICA_SOGG
     - DESCR_FORMA_GIURIDICA_SOGG
     - COD_COMUNE_SEDE_SOGG
+    - INDIRIZZO_SOGG
+    - CAP_SOGG
+    - COD_ATECO_SOGG
+    - DESCRIZIONE_ATECO_SOGG
+    - COD_ADDETTI_SOGG
+    - DESCR_ADDETTI_SOGG
+    - COD_DIMENSIONE_SOGG
+    - DESCR_DIMENSIONE_SOGG
+    - CODICE_FISCALE_SOGGETTO
+    - DENOMINAZIONE_SOGGETTO
     - OC_COD_ENTE_BDAP
     - OC_COD_ENTE_IPA
   read:
     source: config_only
     mode: latest
   validate:
-    not_null: [COD_LOCALE_PROGETTO, OC_CODICE_FISCALE_SOGG]
     min_rows: 1000000
+    not_null:
+      - COD_LOCALE_PROGETTO
+      - OC_CODICE_FISCALE_SOGG
+      - SOGG_COD_RUOLO
+      - SOGG_PROGR_RUOLO
+    primary_key: [COD_LOCALE_PROGETTO, OC_CODICE_FISCALE_SOGG, SOGG_COD_RUOLO, SOGG_PROGR_RUOLO]
 
 mart:
   tables:
@@ -48,22 +68,24 @@ mart:
   validate:
     table_rules:
       mart_beneficiari:
-        required_columns:
-          - codice_fiscale
-          - denominazione
-          - n_progetti
-          - n_progetti_beneficiario
+        required_columns: [codice_fiscale, denominazione, forma_giuridica, comune_sede, attivita_ateco, dimensione, fascia_addetti, cod_ente_bdap, cod_ente_ipa, n_progetti, n_progetti_beneficiario, n_progetti_programmatore, n_progetti_attuatore]
         primary_key: [codice_fiscale]
+        not_null:
+          - codice_fiscale
         min_rows: 100000
       mart_soggetti_ruolo:
-        required_columns: [ruolo, n_relazioni, n_soggetti]
+        required_columns: [ruolo, cod_ruolo, forma_giuridica, n_relazioni, n_soggetti, n_progetti, n_comuni_sede, n_enti_bdap, n_enti_ipa]
+        primary_key: [ruolo, cod_ruolo, forma_giuridica]
+        not_null:
+          - ruolo
+          - cod_ruolo
+          - forma_giuridica
         min_rows: 5
       mart_beneficiari_finanziamenti:
-        required_columns:
-          - codice_fiscale
-          - n_progetti_beneficiario
-          - finanz_ue_attribuito
+        required_columns: [codice_fiscale, denominazione, forma_giuridica, cod_comune_sede, attivita_ateco, dimensione, n_progetti_beneficiario, n_cicli, finanz_ue_attribuito, finanz_tot_pub_attribuito, costo_coesione_attribuito, pagamenti_attribuiti, impegni_attribuiti, media_finanz_ue_progetto]
         primary_key: [codice_fiscale]
+        not_null:
+          - codice_fiscale
         min_rows: 10000
 
 validation:
