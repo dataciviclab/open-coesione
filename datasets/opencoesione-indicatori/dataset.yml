@@ -6,6 +6,7 @@ dataset:
   source_id: "opencoesione"
   tags: [finanza-pubblica, opencoesione, indicatori, valutazione]
   category: finanza-pubblica
+  description: "Indicatori di realizzazione dei progetti coesione: valori programmati e realizzati per tipo, indicatore e unità di misura (OpenCoesione, 2007-2027)."
   years: [2026]
   time_coverage:
     start_year: 2007
@@ -27,12 +28,20 @@ clean:
     mode: latest
   required_columns:
     - COD_LOCALE_PROGETTO
+    - TIPO_INDICATORE
     - COD_INDICATORE
+    - DESCR_INDICATORE
+    - UNITA_MISURA
+    - DESCR_UNITA_MISURA
     - VALORE_PROGRAMMATO
     - VALORE_REALIZZATO
+    - OC_FLAG_VISUAL_INDICATORE
   validate:
-    not_null: [COD_LOCALE_PROGETTO]
     min_rows: 3000000
+    not_null:
+      - COD_LOCALE_PROGETTO
+      - COD_INDICATORE
+    primary_key: [COD_LOCALE_PROGETTO, COD_INDICATORE]
 
 mart:
   tables:
@@ -43,10 +52,19 @@ mart:
   validate:
     table_rules:
       mart_valutazione:
-        required_columns: [tipo, unita_misura, n_indicatori, rapporto_medio]
+        required_columns: [tipo, unita_misura, cod_unita_misura, n_indicatori, n_progetti, n_indicatori_distinti, totale_programmato, totale_realizzato, rapporto_medio, n_con_rapporto]
+        primary_key: [tipo, unita_misura, cod_unita_misura]
+        not_null:
+          - tipo
+          - unita_misura
+          - cod_unita_misura
         min_rows: 5
       mart_indicatori_tipo:
-        required_columns: [tipo, unita_misura, n_indicatori]
+        required_columns: [tipo, unita_misura, n_indicatori, n_progetti, media_programmato, media_realizzato, rapporto_medio]
+        primary_key: [tipo, unita_misura]
+        not_null:
+          - tipo
+          - unita_misura
         min_rows: 5
 
 validation:

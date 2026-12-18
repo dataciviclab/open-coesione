@@ -32,9 +32,18 @@ clean:
     - COD_LOCALE_PROGETTO
     - OC_COD_FASE
     - OC_DESCR_FASE
+    - data_inizio_prevista
+    - data_inizio_effettiva
+    - data_fine_prevista
+    - data_fine_effettiva
+    - ritardo_giorni_fine
+    - ritardo_giorni_inizio
   validate:
-    not_null: [COD_LOCALE_PROGETTO, OC_COD_FASE]
     min_rows: 1000000
+    not_null:
+      - COD_LOCALE_PROGETTO
+      - OC_COD_FASE
+    primary_key: [COD_LOCALE_PROGETTO, OC_COD_FASE]
 
 mart:
   tables:
@@ -45,10 +54,18 @@ mart:
   validate:
     table_rules:
       mart_ritardo_fase:
-        required_columns: [fase, n_fasi, n_progetti]
+        required_columns: [fase, cod_fase, ciclo, n_fasi, n_progetti, n_con_ritardo_fine, ritardo_medio_giorni, ritardo_mediano_giorni, ritardo_p90_giorni, n_in_ritardo, n_in_orario_o_anticipo, finanz_ue_progetti_in_ritardo]
+        primary_key: [fase, cod_fase, ciclo]
+        not_null:
+          - fase
+          - cod_fase
+          - ciclo
         min_rows: 5
       mart_ritardo_ciclo:
-        required_columns: [ciclo, n_progetti, ritardo_medio_giorni, finanz_ue_in_ritardo]
+        required_columns: [ciclo, n_progetti, ritardo_medio_giorni, ritardo_mediano_giorni, ritardo_p90_giorni, n_progetti_in_ritardo, n_progetti_in_orario, finanz_ue_in_ritardo, finanz_ue_con_date, costo_coesione_con_date, pagamenti_con_date, ratio_pagamenti_costo]
+        primary_key: [ciclo]
+        not_null:
+          - ciclo
         min_rows: 2
 
 validation:

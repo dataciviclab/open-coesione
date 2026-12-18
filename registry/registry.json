@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-coesione",
   "source_repo": "dataciviclab/open-coesione",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-18",
   "gcs": {
     "clean": "year",
     "prefix": "open-coesione/"
@@ -146,6 +146,7 @@
     {
       "slug": "opencoesione_indicatori",
       "name": "Opencoesione Indicatori",
+      "description": "Indicatori di realizzazione dei progetti coesione: valori programmati e realizzati per tipo, indicatore e unità di misura (OpenCoesione, 2007-2027).",
       "source_id": "opencoesione",
       "tags": [
         "finanza-pubblica",
@@ -223,6 +224,7 @@
     {
       "slug": "opencoesione_localizzazioni",
       "name": "Opencoesione Localizzazioni",
+      "description": "Localizzazioni geografiche dei progetti coesione: regione, provincia, comune, SLL e aree interne per progetto (OpenCoesione, 2007-2027).",
       "source_id": "opencoesione",
       "tags": [
         "finanza-pubblica",
@@ -332,6 +334,7 @@
     {
       "slug": "opencoesione_pagamenti",
       "name": "Opencoesione Pagamenti",
+      "description": "Pagamenti dei progetti coesione: storico dei flussi di cassa per progetto, data, programma e tipo (OpenCoesione, 2007-2027).",
       "source_id": "opencoesione",
       "tags": [
         "finanza-pubblica",
@@ -410,6 +413,7 @@
     {
       "slug": "opencoesione_progetti",
       "name": "Opencoesione Progetti",
+      "description": "Base dati progetti coesione dei 4 cicli (2000-2027): anagrafica, tema, macroarea, finanziamenti, costi, impegni e pagamenti. Hub di join del repo.",
       "source_id": "opencoesione",
       "tags": [
         "finanza-pubblica",
@@ -747,6 +751,7 @@
     {
       "slug": "opencoesione_progetti_esteso",
       "name": "Opencoesione Progetti Esteso",
+      "description": "Progetti coesione 2021-2027 nel tracciato esteso: programmi, geografia fine, finanziamenti, costi e indicatori.",
       "source_id": "opencoesione",
       "tags": [
         "finanza-pubblica",
@@ -1176,6 +1181,7 @@
     {
       "slug": "opencoesione_soggetti",
       "name": "Opencoesione Soggetti",
+      "description": "Soggetti coinvolti nei progetti coesione: beneficiari, programmatori, attuatori e realizzatori per codice fiscale, ruolo e sede (OpenCoesione, 2007-2027).",
       "source_id": "opencoesione",
       "tags": [
         "finanza-pubblica",
@@ -1320,161 +1326,273 @@
       "dataset": "opencoesione_fasi",
       "table": "mart_ritardo_ciclo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "ciclo"
+      ]
     },
     {
       "slug": "opencoesione_fasi__mart_ritardo_fase",
       "dataset": "opencoesione_fasi",
       "table": "mart_ritardo_fase",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "fase",
+        "cod_fase",
+        "ciclo"
+      ]
     },
     {
       "slug": "opencoesione_impegni__mart_impegni_anno",
       "dataset": "opencoesione_impegni",
       "table": "mart_impegni_anno",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno"
+      ]
     },
     {
       "slug": "opencoesione_impegni__mart_impegni_ciclo",
       "dataset": "opencoesione_impegni",
       "table": "mart_impegni_ciclo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "ciclo",
+        "anno"
+      ]
     },
     {
       "slug": "opencoesione_indicatori__mart_indicatori_tipo",
       "dataset": "opencoesione_indicatori",
       "table": "mart_indicatori_tipo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "tipo",
+        "unita_misura"
+      ]
     },
     {
       "slug": "opencoesione_indicatori__mart_valutazione",
       "dataset": "opencoesione_indicatori",
       "table": "mart_valutazione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "tipo",
+        "unita_misura",
+        "cod_unita_misura"
+      ]
     },
     {
       "slug": "opencoesione_localizzazioni__mart_aree_interne",
       "dataset": "opencoesione_localizzazioni",
       "table": "mart_aree_interne",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "cod_area_interna",
+        "classificazione",
+        "regione"
+      ]
     },
     {
       "slug": "opencoesione_localizzazioni__mart_comune_finanziamenti",
       "dataset": "opencoesione_localizzazioni",
       "table": "mart_comune_finanziamenti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "regione",
+        "provincia",
+        "comune",
+        "cod_comune",
+        "territorio_tipico"
+      ]
     },
     {
       "slug": "opencoesione_localizzazioni__mart_regione_provincia",
       "dataset": "opencoesione_localizzazioni",
       "table": "mart_regione_provincia",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "regione",
+        "cod_regione",
+        "provincia",
+        "cod_provincia"
+      ]
     },
     {
       "slug": "opencoesione_localizzazioni__mart_territorio",
       "dataset": "opencoesione_localizzazioni",
       "table": "mart_territorio",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "regione",
+        "provincia",
+        "comune",
+        "cod_comune",
+        "cod_regione",
+        "cod_provincia",
+        "territorio_tipico"
+      ]
     },
     {
       "slug": "opencoesione_pagamenti__mart_flusso_cassa",
       "dataset": "opencoesione_pagamenti",
       "table": "mart_flusso_cassa",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "anno"
+      ]
     },
     {
       "slug": "opencoesione_pagamenti__mart_pagamenti_avanzamento",
       "dataset": "opencoesione_pagamenti",
       "table": "mart_pagamenti_avanzamento",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "ciclo",
+        "stato",
+        "anno"
+      ]
     },
     {
       "slug": "opencoesione_pagamenti__mart_pagamenti_programma",
       "dataset": "opencoesione_pagamenti",
       "table": "mart_pagamenti_programma",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_programma"
+      ]
     },
     {
       "slug": "opencoesione_progetti__mart_ciclo",
       "dataset": "opencoesione_progetti",
       "table": "mart_ciclo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "ciclo"
+      ]
     },
     {
       "slug": "opencoesione_progetti__mart_macroarea_ciclo",
       "dataset": "opencoesione_progetti",
       "table": "mart_macroarea_ciclo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "macroarea",
+        "ciclo"
+      ]
     },
     {
       "slug": "opencoesione_progetti__mart_sll",
       "dataset": "opencoesione_progetti",
       "table": "mart_sll",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "cod_sll",
+        "sll",
+        "flag_sll",
+        "macroarea"
+      ]
     },
     {
       "slug": "opencoesione_progetti__mart_stato_ciclo",
       "dataset": "opencoesione_progetti",
       "table": "mart_stato_ciclo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "ciclo",
+        "stato"
+      ]
     },
     {
       "slug": "opencoesione_progetti__mart_tema_ciclo",
       "dataset": "opencoesione_progetti",
       "table": "mart_tema_ciclo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "ciclo",
+        "tema",
+        "macroarea"
+      ]
     },
     {
       "slug": "opencoesione_progetti_esteso__mart_comune",
       "dataset": "opencoesione_progetti_esteso",
       "table": "mart_comune",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "regione",
+        "provincia",
+        "comune",
+        "cod_comune",
+        "macroarea"
+      ]
     },
     {
       "slug": "opencoesione_progetti_esteso__mart_geolocalizzazione",
       "dataset": "opencoesione_progetti_esteso",
       "table": "mart_geolocalizzazione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "regione",
+        "provincia",
+        "macroarea"
+      ]
     },
     {
       "slug": "opencoesione_progetti_esteso__mart_programmi",
       "dataset": "opencoesione_progetti_esteso",
       "table": "mart_programmi",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "codice_programma",
+        "descrizione_programma",
+        "fondo",
+        "fonte"
+      ]
     },
     {
       "slug": "opencoesione_progetti_esteso__mart_stato_tema",
       "dataset": "opencoesione_progetti_esteso",
       "table": "mart_stato_tema",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "tema",
+        "stato",
+        "macroarea"
+      ]
     },
     {
       "slug": "opencoesione_progetti_esteso__mart_tema_ciclo",
       "dataset": "opencoesione_progetti_esteso",
       "table": "mart_tema_ciclo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "ciclo",
+        "tema",
+        "macroarea"
+      ]
     },
     {
       "slug": "opencoesione_soggetti__mart_beneficiari",
@@ -1501,7 +1619,12 @@
       "dataset": "opencoesione_soggetti",
       "table": "mart_soggetti_ruolo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "ruolo",
+        "cod_ruolo",
+        "forma_giuridica"
+      ]
     }
   ],
   "checks": [],

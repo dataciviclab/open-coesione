@@ -60,3 +60,13 @@ Tabella `mart_beneficiari`:
 - [ ] Creare notebook v1 con analisi beneficiari
 - [ ] Valutare JOIN con dataset esterni (BDAP, IPA)
 - [ ] Valutare aggiunta campi aggregati (costo pubblico per soggetto)
+
+## Grano e chiave (audit standard)
+
+- Clean: 7234741 righe, 21 colonne; chiave `[COD_LOCALE_PROGETTO, OC_CODICE_FISCALE_SOGG, SOGG_COD_RUOLO, SOGG_PROGR_RUOLO]` unica; `not_null`: `[COD_LOCALE_PROGETTO, OC_CODICE_FISCALE_SOGG, SOGG_COD_RUOLO, SOGG_PROGR_RUOLO]`.
+- `mart_beneficiari`: 535862 righe, 13 colonne; chiave `[codice_fiscale]`; `not_null`: `[codice_fiscale]`; null: `denominazione` 3632, `forma_giuridica` 2513, `comune_sede` 491016, `attivita_ateco` 145250, `dimensione` 515477, `fascia_addetti` 527032, `cod_ente_bdap` 515732, `cod_ente_ipa` 516741.
+- `mart_soggetti_ruolo`: 298 righe, 9 colonne; chiave `[ruolo, cod_ruolo, forma_giuridica]`; `not_null`: `[ruolo, cod_ruolo, forma_giuridica]`; null: nessuno.
+- `mart_beneficiari_finanziamenti`: 317737 righe, 14 colonne; chiave `[codice_fiscale]`; `not_null`: `[codice_fiscale]`; null: `denominazione` 3893, `forma_giuridica` 3024, `cod_comune_sede` 292858, `attivita_ateco` 189139, `dimensione` 308598.
+- Null nel clean: `OC_DENOMINAZIONE_SOGG` 18930, `COD_FORMA_GIURIDICA_SOGG` 25223, `DESCR_FORMA_GIURIDICA_SOGG` 32530, `COD_COMUNE_SEDE_SOGG` 6021161, `INDIRIZZO_SOGG` 5805387, `CAP_SOGG` 5846697, `COD_ATECO_SOGG` 3283815, `DESCRIZIONE_ATECO_SOGG` 3284685, `COD_ADDETTI_SOGG` 7172541, `DESCR_ADDETTI_SOGG` 7172541, `COD_DIMENSIONE_SOGG` 6368088, `DESCR_DIMENSIONE_SOGG` 6368088, `CODICE_FISCALE_SOGGETTO` 101635, `DENOMINAZIONE_SOGGETTO` 19239, `OC_COD_ENTE_BDAP` 3673153, `OC_COD_ENTE_IPA` 3698686.
+- 899.694 righe del clean hanno `OC_CODICE_FISCALE_SOGG = '*CODICE FISCALE*'` (segnaposto fonte): restano nel clean e in `mart_beneficiari` come unico CF con 257.915 progetti; `mart_beneficiari_finanziamenti` li esclude.
+- La config attuale punta al dump `soggetti_20260831.parquet` (7.234.741 righe clean); `OC_DENOMINAZIONE_SOGG` NULL in 18.930 righe.

@@ -31,10 +31,15 @@ clean:
   required_columns:
     - COD_LOCALE_PROGETTO
     - OC_DATA_IMPEGNI
+    - anno
     - IMPEGNI
+    - OC_TIPO_IMPEGNI
   validate:
-    not_null: [COD_LOCALE_PROGETTO]
     min_rows: 1000000
+    not_null:
+      - COD_LOCALE_PROGETTO
+      - OC_DATA_IMPEGNI
+    primary_key: [COD_LOCALE_PROGETTO, OC_DATA_IMPEGNI]
 
 mart:
   tables:
@@ -45,10 +50,17 @@ mart:
   validate:
     table_rules:
       mart_impegni_anno:
-        required_columns: [anno, totale_impegni, n_progetti]
+        required_columns: [anno, n_impegni, n_progetti, totale_impegni, totale_storni, totale_impegni_tipo_i, media_impegno]
+        primary_key: [anno]
+        not_null:
+          - anno
         min_rows: 10
       mart_impegni_ciclo:
-        required_columns: [ciclo, totale_impegni, n_progetti]
+        required_columns: [ciclo, anno, n_impegni, n_progetti, totale_impegni, totale_storni, finanz_ue_progetti_joined, costo_coesione_progetti_joined, pagamenti_snapshot_progetti_joined]
+        primary_key: [ciclo, anno]
+        not_null:
+          - ciclo
+          - anno
         min_rows: 2
 
 validation:

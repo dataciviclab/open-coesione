@@ -47,3 +47,15 @@ Oggi: solo `COD_LOCALE_PROGETTO` non null. Macroarea/tema null restano nel clean
 - [ ] Follow-up: migrare data-explorer e downstream dal path DI legacy
 - [ ] Follow-up: dataset `fasi` / `impegni` (ritardo e serie impegni)
 - [ ] Follow-up: fix `mart_flusso_cassa` già in questa PR (CAST anno)
+
+## Grano e chiave (audit standard)
+
+- Clean: 2341583 righe, 60 colonne; chiave `[COD_LOCALE_PROGETTO]` unica; `not_null`: `[COD_LOCALE_PROGETTO]`.
+- `mart_tema_ciclo`: 121 righe, 30 colonne; chiave `[ciclo, tema, macroarea]`; `not_null`: `[ciclo, tema, macroarea]`; null: `costo_realizzato` 9, `ratio_pagamenti_costo` 1, `ratio_impegni_costo` 1.
+- `mart_stato_ciclo`: 19 righe, 11 colonne; chiave `[ciclo, stato]`; `not_null`: `[ciclo, stato]`; null: `costo_realizzato` 1, `ratio_pagamenti_costo` 1.
+- `mart_sll`: 623 righe, 10 colonne; chiave `[cod_sll, sll, flag_sll, macroarea]`; `not_null`: `[cod_sll, sll, flag_sll]`; null: `macroarea` 5.
+- `mart_ciclo`: 4 righe, 19 colonne; chiave `[ciclo]`; `not_null`: `[ciclo]`; null: nessuno.
+- `mart_macroarea_ciclo`: 12 righe, 10 colonne; chiave `[macroarea, ciclo]`; `not_null`: `[macroarea, ciclo]`; null: nessuno.
+- Null nel clean: `OC_SINTESI_PROGETTO` 1122413, `COD_GRANDE_PROGETTO` 2341345, `DESCRIZIONE_GRANDE_PROGETTO` 2341345, `CUP_COD_NATURA` 106, `CUP_DESCR_NATURA` 106, `CUP_COD_SETTORE` 128, `CUP_DESCR_SETTORE` 128, `CUP_COD_CATEGORIA` 128, `CUP_DESCR_CATEGORIA` 128, `OC_MACROAREA_PROGETTO` 12772, `OC_COD_SLL` 90, `OC_DENOMINAZIONE_SLL` 90, `COD_ATECO` 1570432, `DESCRIZIONE_ATECO` 1570432, `OC_COD_FASE_CORRENTE` 203389, `OC_DESCR_FASE_CORRENTE` 203389, `OC_DATA_INIZIO_PROGETTO` 189808, `OC_DATA_FINE_PROGETTO_PREVISTA` 177389, `OC_DATA_FINE_PROGETTO_EFFETTIVA` 422974, `COSTO_REALIZZATO` 508041, `OC_PROGETTO_AGGREGATO` 1875996.
+- `OC_FLAG_AGGREGATO = 1` in 116 righe: restano nel clean e nei mart (non filtrati).
+- `OC_MACROAREA_PROGETTO` NULL in 12.772 righe: `mart_tema_ciclo` e `mart_macroarea_ciclo` la etichettano `Non classificata`, `mart_sll` la lascia NULL (5 righe); date in fonte INTEGER `YYYYMMDD`.
