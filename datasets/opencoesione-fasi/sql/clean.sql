@@ -29,7 +29,5 @@ SELECT
     ELSE NULL
   END AS ritardo_giorni_inizio
 FROM raw_input
-WHERE COD_LOCALE_PROGETTO IS NOT NULL
-  AND trim(COD_LOCALE_PROGETTO) <> ''
-  AND OC_COD_FASE IS NOT NULL
-  AND trim(OC_COD_FASE) <> ''
+WHERE normalize_string(COD_LOCALE_PROGETTO) IS NOT NULL
+  AND normalize_string(OC_COD_FASE) IS NOT NULL
