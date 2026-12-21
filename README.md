@@ -61,7 +61,11 @@ make check
 make run-light
 
 # Singolo dataset
-make run-dataset DATASET=opencoesione-progetti-esteso
+make run/opencoesione-progetti-esteso   # oppure: make run-dataset DATASET=opencoesione-progetti-esteso
+
+# Solo un layer (richiede gli input del layer in locale)
+make run-clean
+make run-mart
 
 # Completo (pesante — schedule/dispatch)
 make run-all

@@ -22,15 +22,17 @@ Ogni dataset segue il flusso: `RAW -> CLEAN -> MART`
 | Comando | Quando | Costo |
 |---|---|---|
 | `make check` | sempre, prima di ogni PR | leggero (preflight) |
-| `make run-dataset DATASET=<slug>` | sviluppo su un dataset | dipende |
+| `make run/<slug>` (o `make run-dataset DATASET=<slug>`) | sviluppo su un dataset | dipende |
 | `make run-light` | iterazione locale | medio (niente fasi/impegni) |
 | `make run-batch` | CI su PR merged (batch.txt) | solo dataset cambiati |
-| `make run-all` | schedule/dispatch mensile | **pesante** (multi-M righe) |
+| `make run-all` (alias `make run`) | schedule/dispatch mensile | **pesante** (multi-M righe) |
+| `make run-raw\|run-clean\|run-mart` | rerun di un solo layer su tutti i dataset | richiede gli input del layer in locale |
 | `make verify` | post-run, smoke mart | leggero |
 | `pytest tests/` | CI check + locale | leggero |
 
-> `make run` senza argomenti è ambiguo (toolkit default): preferisci
-> `run-dataset`, `run-light` o `run-all` in base al caso.
+Le fasi accettano anche `STEP=raw\|clean\|mart` su `run-light` e `run-batch`
+(es. `make run-batch STEP=mart`). `run-clean` richiede il RAW già presente in
+`out/`, `run-mart` il CLEAN.
 
 ## Struttura
 
