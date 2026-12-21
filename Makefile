@@ -77,12 +77,9 @@ status/%:
 
 # --- Validazione config ------------------------------------------------------
 
-check:
-	@for f in $(DATASETS); do \
-		echo "→ $$f"; \
-		$(TOOLKIT) run preflight --config "$$f" > /dev/null 2>&1 || exit 1; \
-	done
-	@echo "✅ All configs valid"
+# Preflight aggregato su tutte le config (rete): richiede toolkit con `run preflight --batch`.
+check: $(DATASET_BATCH)
+	@$(TOOLKIT) run preflight --batch $(DATASET_BATCH)
 
 # --- Smoke / dashboard -------------------------------------------------------
 
