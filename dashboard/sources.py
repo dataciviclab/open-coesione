@@ -16,9 +16,6 @@ from lab_connectors.duckdb.queries import (
 from lab_connectors.duckdb.queries import (
     load_mart_table as _load_mart_table,
 )
-from lab_connectors.duckdb.queries import (
-    query_clean as _query_clean,
-)
 from lab_connectors.formatters import fmt_eur, fmt_num, fmt_pct
 from lab_connectors.registry import load_registry
 
@@ -52,11 +49,6 @@ STATUS_COLORS = {
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_mart(slug: str, table: str, year: int = TOOLKIT_YEAR) -> pd.DataFrame:
     return _load_mart_table(slug, table, year, prefix=PREFIX, local_root=LOCAL_ROOT)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query(slug: str, sql: str, years: tuple[int, ...] = (TOOLKIT_YEAR,)) -> pd.DataFrame:
-    return _query_clean(slug, sql, list(years), prefix=PREFIX, local_root=LOCAL_ROOT)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -206,7 +198,6 @@ __all__ = [
     "SLUGS",
     "STATUS_COLORS",
     "load_mart",
-    "query",
     "load_cicli",
     "load_stato_ciclo",
     "load_tema_ciclo",
